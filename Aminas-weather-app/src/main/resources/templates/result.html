@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Forecast for [[${zip}]]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .card {
+            background: #e9f0ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .from-cache {
+            color: green;
+        }
+        .fresh {
+            color: blue;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Forecast for <span th:text="${zip}">ZIP</span></h1>
+
+    <div class="card" th:if="${data}">
+        <p><strong>Temperature:</strong> <span th:text="${data.temperature}">-</span> °C</p>
+        <p><strong>Wind Speed:</strong> <span th:text="${data.windspeed}">-</span> m/s</p>
+        <p><strong>Weather Code:</strong> <span th:text="${data.weathercode}">-</span></p>
+
+        <p th:if="${fromCache}" class="note from-cache">Note: Result retrieved from cache (<= 30 minutes).</p>
+        <p th:unless="${fromCache}" class="note fresh">Note: Fresh result from API.</p>
+    </div>
+
+    <a href="/">Search another ZIP</a>
+</div>
+</body>
+</html>
